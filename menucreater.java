@@ -397,7 +397,7 @@ public class menucreater {
 
         for (int j = 0; j < totalClientes - i - 1; j++) {
 
-            if (lista[j][1].compareToIgnoreCase(lista[j + 1][1]) > 0) {
+            if (CompararCharPorChar(lista[j][1], lista[j + 1][1]) > 0) {
 
                 String[] temp = lista[j];
 
@@ -805,5 +805,15 @@ public static void ValidarCPFPorTamanho() {
     } else {
         System.out.println("CPF inválido. O CPF deve ter 11 dígitos.");
     }
+}
+
+public static int CompararCharPorChar(String str1, String str2) {
+  int menorTamanho = Math.min(str1.length(), str2.length());
+  for (int i = 0; i < menorTamanho; i++) {
+    if (str1.charAt(i) != str2.charAt(i)) {
+      return str1.charAt(i) - str2.charAt(i);
+    }
+  }
+  return str1.length() - str2.length();
 }
 }
