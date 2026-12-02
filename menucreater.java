@@ -39,7 +39,7 @@ public class menucreater {
 
         System.out.println("\n######## ESSE TESTE NÃO CONTA COMO CLIENTE SÃO 4 FIXOS ########");
 
-        System.out.println("Carregando dados de teste...");
+        System.out.println("Carregando dados de teste...\n");
 
         System.out.printf(
             "%-8s | %-18s | %-12s | %-20s | %-6s | %-15s | %-7s | %-10s%n",
@@ -86,11 +86,10 @@ public class menucreater {
             menu = ler.nextInt();
 
             if(menu <0 || menu>4) {
-                System.out.println("#### numero incorreto ####");
-                System.out.println("\n#############");
+                System.out.println("######### numero incorreto #########\n");
                 
             }else {
-                System.out.println("#### você escolheu n: "+ menu + " ####");
+                System.out.println("########## você escolheu n: "+ menu + " ###########\n");
             }           
             if(menu == 1) {
                 GerenciarClientes();
@@ -106,7 +105,7 @@ public class menucreater {
 
         }while(menu !=0);
 
-        System.out.println("######## Obrigado Por Usar Meu Codigo ########");
+        System.out.println("######## Obrigado Por Usar Meu Codigo ########\n");
         System.out.println("######## Volte Sempre ########");
 
     }
@@ -134,9 +133,9 @@ public class menucreater {
             clientes = ler.nextInt();
 
             if(clientes <0 || clientes>10) {
-                System.out.println("#### numero incorreto ####");
-                System.out.println("\n#############");
-                
+                System.out.println("######### numero incorreto #########\n");
+            } else {
+                System.out.println("########## você escolheu n: "+ clientes + " ###########\n");
             }
             switch(clientes) {
                 case 1:
@@ -170,7 +169,7 @@ public class menucreater {
                     ValidarCPFPorTamanho();
                     break;
                 case 0:
-                    System.out.println("Voltando ao menu principal...");
+                    System.out.println("Voltando ao menu principal...\n");
                     break;
             }
 
@@ -183,7 +182,7 @@ public class menucreater {
 
         Scanner ler = new Scanner(System.in);
 
-        System.out.println("#### Incluir cliente ####");
+        System.out.println("########## Incluir cliente ###########");
 
         if (totalClientes < lista.length) {
 
@@ -202,11 +201,11 @@ public class menucreater {
             lista[totalClientes - 1][0] = String.valueOf(totalClientes);
             lista[totalClientes - 1][7] = "Ativo";
 
-            System.out.println("Cliente cadastrado com sucesso!");
+            System.out.println("✅Cliente cadastrado com sucesso!\n");
 
         } else {
 
-            System.out.println("Limite máximo de 10 clientes atingido!");
+            System.out.println("❌Limite máximo de 10 clientes atingido!\n");
             aumentarMatrizClientes();
         }
     }
@@ -217,7 +216,7 @@ public class menucreater {
 
     if (totalClientes == 0) {
 
-        System.out.println("Nenhum cliente cadastrado ainda.");
+        System.out.println("Nenhum cliente cadastrado ainda.\n");
 
     } else {
 
@@ -249,6 +248,11 @@ public class menucreater {
    public static void BuscarClientePorCodigo() {
 
     Scanner ler = new Scanner(System.in);
+
+    if (totalClientes == 0) {
+        System.out.println("Nenhum cliente cadastrado para buscar.\n");
+        return;
+    }
 
     System.out.println("\n######## BUSCAR CLIENTE ########");
 
@@ -290,13 +294,18 @@ public class menucreater {
     }
 
     if (!encontrado) {
-        System.out.println("Cliente não encontrado.");
+        System.out.println("Cliente não encontrado.\n");
     }
     System.out.println("---------------------------------------------------------------------------------------------------------------");
   }
 
   public static void AlterarCliente() {
     Scanner ler = new Scanner(System.in);
+
+    if (totalClientes == 0) {
+        System.out.println("Nenhum cliente cadastrado para alterar.\n");
+        return;
+    }
 
  System.out.println("\n######## ALTERAR CLIENTE ########");
 
@@ -309,7 +318,7 @@ public class menucreater {
     String confirmacao = ler.nextLine();
 
     if (!confirmacao.equalsIgnoreCase("S")) {
-        System.out.println("Alteração cancelada.");
+        System.out.println("✅Alteração cancelada.\n");
         return;
     }
 
@@ -329,7 +338,7 @@ public class menucreater {
                 }
             }
 
-            System.out.println("Cliente alterado com sucesso!");
+            System.out.println("✅Cliente alterado com sucesso!");
             encontrado = true;
             break;
         }
@@ -344,6 +353,11 @@ public class menucreater {
  public static void ApagarCliente() {
     Scanner ler = new Scanner(System.in);
 
+    if(totalClientes == 0) {
+        System.out.println("Nenhum cliente cadastrado para apagar.\n");
+        return;
+    }
+
     System.out.println("\n######## APAGAR CLIENTE ########");
 
     ListarClientesTabela();
@@ -357,7 +371,7 @@ public class menucreater {
     String confirmacao = ler.nextLine();
 
     if (!confirmacao.equalsIgnoreCase("S")) {
-        System.out.println("Exclusão cancelada.");
+        System.out.println("✅Exclusão cancelada.\n");
         return;
     }
 
@@ -375,21 +389,21 @@ public class menucreater {
 
             totalClientes--;
             qtdclientes--;
-            System.out.println("Cliente apagado com sucesso!");
+            System.out.println("✅Cliente apagado com sucesso!\n");
             encontrado = true;
             break;
         }
     }
 
     if (!encontrado) {
-        System.out.println("Cliente não encontrado.");
+        System.out.println("Cliente não encontrado.\n");
     }
   }
 
   public static void OrdenarClientesPorNome() {
 
     if (totalClientes == 0) {
-        System.out.println("Nenhum cliente cadastrado para ordenar.");
+        System.out.println("############ Nenhum cliente cadastrado para ordenar. ############");
         return;
     }
 
@@ -408,7 +422,7 @@ public class menucreater {
         }
     }
 
-    System.out.println("Clientes ordenados por nome com sucesso!");
+    System.out.println("✅Clientes ordenados por nome com sucesso!");
 
     ListarClientesTabela();
  }
@@ -430,11 +444,13 @@ public class menucreater {
                     System.out.println("#### qual você escolhe ? ####");
                     clientes = ler.nextInt();
 
-                    if(clientes <0 || clientes>7) {
-                        System.out.println("#### numero incorreto ####");
-                        System.out.println("\n#############");
-                        
-                    }
+                     if(clientes <0 || clientes>6) {
+                System.out.println("#### numero incorreto ####");
+                System.out.println("\n#############");
+                
+            }else {
+                System.out.println("###### você escolheu n: "+ clientes + " ########");
+            }
                     switch(clientes) {
                         case 1:
                             IncluirContato();
@@ -489,7 +505,7 @@ public class menucreater {
                             contatos[totalContatos - 1][0] = String.valueOf(totalContatos);
                             contatos[totalContatos - 1][1] = lista[lin][1];
 
-                            System.out.println("Contato cadastrado com sucesso!");
+                            System.out.println("✅Contato cadastrado com sucesso!\n");
 
                         } else {
                             System.out.println("Limite máximo de contatos atingido!");
@@ -524,6 +540,11 @@ public class menucreater {
             public static void ListarContatoPorCodigo() {
                 Scanner ler = new Scanner(System.in);
 
+                if(totalContatos == 0) {
+                    System.out.println("############ Nenhum contato cadastrado para consultar. ############\\n");
+                    return;
+                }
+
                 System.out.println("\n######## CONSULTAR CONTATO ########");
                 System.out.print("\nDigite o código do contato: ");
                 String codigo = ler.nextLine();
@@ -550,6 +571,11 @@ public class menucreater {
             public static void AlterarContato() {
                 
                 Scanner ler = new Scanner(System.in);
+
+                if(totalContatos == 0) {
+                    System.out.println("############ Nenhum contato cadastrado para alterar. ############\n");
+                    return;
+                }
                 
                 System.out.println("\n######## ALTERAR CONTATO ########");
 
@@ -591,6 +617,11 @@ public class menucreater {
             public static void ApagarContato() {
                 Scanner ler = new Scanner(System.in);
 
+                if(totalContatos == 0) {
+                    System.out.println("############ Nenhum contato cadastrado para apagar. ############\n");
+                    return;
+                }
+
                 System.out.println("\n######## APAGAR CONTATO ########");
 
                 ListarContatosTabela();
@@ -623,6 +654,11 @@ public class menucreater {
 
             public static void ListarContatosPorTipo() {
                 Scanner ler = new Scanner(System.in);
+
+                if(totalContatos == 0) {
+                    System.out.println("############ Nenhum contato cadastrado para listar por tipo. ############\n");
+                    return;
+                }
 
                 System.out.println("\n######## LISTAR CONTATOS POR TIPO ########");
 
@@ -657,6 +693,11 @@ public class menucreater {
 
             public static void PesquisarClientePorNome() {
                 Scanner ler = new Scanner(System.in);
+
+                if (totalClientes == 0) {
+                    System.out.println("############ Nenhum cliente cadastrado para pesquisar. ############\n");
+                    return;
+                }
 
                 System.out.println("\n######## PESQUISAR CLIENTE POR NOME ########");
 
@@ -696,7 +737,7 @@ public class menucreater {
                 }
 
                 if (!encontrado) {
-                    System.out.println("Nenhum cliente encontrado com o nome informado.");
+                    System.out.println("############ Nenhum cliente encontrado com o nome informado. ############\n");
                 }
             }
 
@@ -737,6 +778,11 @@ public class menucreater {
 public static void ReativarCliente() {
     Scanner ler = new Scanner(System.in);
 
+    if (totalClientes == 0) {
+        System.out.println("############ Nenhum cliente cadastrado para reativar. ############\n");
+        return;
+    }
+
     System.out.println("\n######## REATIVAR CLIENTE ########");
 
     System.out.print("\nDigite o código do cliente que deseja reativar: ");
@@ -766,6 +812,11 @@ public static void ReativarCliente() {
 public static void InativarCliente() {
     Scanner ler = new Scanner(System.in);
 
+    if (totalClientes == 0) {
+        System.out.println("############ Nenhum cliente cadastrado para inativar. ############\n");
+        return;
+    }
+
     System.out.println("\n######## INATIVAR CLIENTE ########");
 
     System.out.print("\nDigite o código do cliente que deseja inativar: ");
@@ -775,7 +826,7 @@ public static void InativarCliente() {
     String confirmacao = ler.nextLine();
 
     if (!confirmacao.equalsIgnoreCase("S")) {
-        System.out.println("Inativação cancelada.");
+        System.out.println("Inativação cancelada.\n");
         return;
     }
 
@@ -783,9 +834,9 @@ public static void InativarCliente() {
         if (lista[i][0].equals(codigo)) {
             if (lista[i][7].equalsIgnoreCase("Ativo")) {
                 lista[i][7] = "Inativo";
-                System.out.println("Cliente inativado com sucesso!");
+                System.out.println("Cliente inativado com sucesso!\n");
             } else {
-                System.out.println("O cliente já está inativo.");
+                System.out.println("O cliente já está inativo.\n");
             }
             return;
         }
@@ -795,6 +846,11 @@ public static void InativarCliente() {
 public static void ValidarCPFPorTamanho() {
     Scanner ler = new Scanner(System.in);
 
+    if (totalClientes == 0) {
+        System.out.println("############ Nenhum cliente cadastrado para validar CPF. ############\n");
+        return;
+    }
+
     System.out.println("\n######## VALIDAR CPF POR TAMANHO ########");
 
     System.out.print("\nDigite o CPF do cliente: ");
@@ -803,7 +859,7 @@ public static void ValidarCPFPorTamanho() {
     if (cpf.length() == 11) {
         System.out.println("CPF válido.");
     } else {
-        System.out.println("CPF inválido. O CPF deve ter 11 dígitos.");
+        System.out.println("CPF inválido. O CPF deve ter 11 dígitos.\n");
     }
 }
 
