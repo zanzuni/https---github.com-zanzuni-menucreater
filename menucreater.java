@@ -6,6 +6,7 @@ public class menucreater {
     Scanner ler = new Scanner(System.in);
        static int menu;
         static int clientes;
+        static int contato;
 
         static int totalClientes = 0;
 
@@ -442,16 +443,16 @@ public class menucreater {
                     System.out.println("#### 0 - Voltar  ####");
 
                     System.out.println("#### qual você escolhe ? ####");
-                    clientes = ler.nextInt();
+                    contato = ler.nextInt();
 
-                     if(clientes <0 || clientes>6) {
+                     if(contato <0 || contato>6) {
                 System.out.println("#### numero incorreto ####");
                 System.out.println("\n#############");
                 
             }else {
-                System.out.println("###### você escolheu n: "+ clientes + " ########");
+                System.out.println("###### você escolheu n: "+ contato + " ########");
             }
-                    switch(clientes) {
+                    switch(contato) {
                         case 1:
                             IncluirContato();
                             break;
@@ -475,7 +476,7 @@ public class menucreater {
                             break;
                     }
 
-                }while(clientes !=0);
+                }while(contato !=0);
             }
 
             public static void IncluirContato() {
