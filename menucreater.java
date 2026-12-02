@@ -91,18 +91,15 @@ public class menucreater {
                 
             }else {
                 System.out.println("#### você escolheu n: "+ menu + " ####");
-            }
-                    
+            }           
             if(menu == 1) {
                 GerenciarClientes();
             }
-
             if(menu == 2) {
                 GerenciarContatos();
             } if(menu == 3) {
                 Relatorios();
             }
-
             if(menu == 4) {
                 CarregarDadosTeste();
             }
@@ -136,7 +133,7 @@ public class menucreater {
             System.out.println("#### qual você escolhe ? ####");
             clientes = ler.nextInt();
 
-            if(clientes <0 || clientes>9) {
+            if(clientes <0 || clientes>10) {
                 System.out.println("#### numero incorreto ####");
                 System.out.println("\n#############");
                 
@@ -169,6 +166,9 @@ public class menucreater {
                 case 9:
                     InativarCliente();
                     break;
+                case 10:
+                    ValidarCPFPorTamanho();
+                    break;
                 case 0:
                     System.out.println("Voltando ao menu principal...");
                     break;
@@ -189,7 +189,7 @@ public class menucreater {
 
             System.out.println("\n--- Cadastrando Cliente " + (totalClientes + 1) + " ---");
 
-            for (int col = 0; col < 8; col++) {
+            for (int col = 1; col < 8; col++) {
 
                 System.out.print("Digite " + campos[col]);
 
@@ -198,6 +198,9 @@ public class menucreater {
 
             totalClientes++;
             qtdclientes++;
+
+            lista[totalClientes - 1][0] = String.valueOf(totalClientes);
+            lista[totalClientes - 1][7] = "Ativo";
 
             System.out.println("Cliente cadastrado com sucesso!");
 
@@ -348,6 +351,8 @@ public class menucreater {
     System.out.print("\nDigite o código do cliente que deseja apagar: ");
     String codigo = ler.nextLine();
 
+    
+
     System.out.println("Você deseja apagar o cliente com código(S ou N): " + codigo);
     String confirmacao = ler.nextLine();
 
@@ -446,8 +451,8 @@ public class menucreater {
                         case 5:
                             ApagarContato();
                             break;
-                        case 7:
-                            PesquisarClientePorNome();
+                        case 6:
+                            ListarContatosPorTipo();
                             break;
                         case 0:
                             System.out.println("Voltando ao menu principal...");
@@ -473,13 +478,16 @@ public class menucreater {
 
                             System.out.println("\n--- Cadastrando Contato " + (totalContatos + 1) + " ---");
 
-                            for (int col = 0; col < 5; col++) {
+                            for (int col = 1; col < 5; col++) {
                                 System.out.print("Digite " + camposContatos[col]);
                                 contatos[totalContatos][col] = ler.nextLine();
                             }
 
                             totalContatos++;
                             qtdcontatos++;
+
+                            contatos[totalContatos - 1][0] = String.valueOf(totalContatos);
+                            contatos[totalContatos - 1][1] = lista[lin][1];
 
                             System.out.println("Contato cadastrado com sucesso!");
 
@@ -499,13 +507,12 @@ public class menucreater {
 
                 System.out.println("\n######## LISTAR OS CONTATOS ########");
 
-                for(int i = 0; i < totalContatos; i++) {
                     System.out.printf(
                         "%-8s | %-18s | %-12s | %-20s | %-6s%n",
                         camposContatos[0], camposContatos[1], camposContatos[2], camposContatos[3], camposContatos[4]
                     );
                     System.out.println("-------------------------------------------------------------");
-
+                    for(int i = 0; i < totalContatos; i++) {
                     System.out.printf(
                         "%-8s | %-18s | %-12s | %-20s | %-6s%n",
                         contatos[i][0], contatos[i][1], contatos[i][2], contatos[i][3], contatos[i][4]
@@ -523,12 +530,12 @@ public class menucreater {
 
                 for (int i = 0; i < totalContatos; i++) {
 
-                    if (contatos[i][0].equals(codigo)) {
-
                         System.out.printf(
                             "%-8s | %-18s | %-12s | %-20s | %-6s%n",
                             camposContatos[0], camposContatos[1], camposContatos[2], camposContatos[3], camposContatos[4]
                         );
+
+                        if (contatos[i][0].equals(codigo)) {
                         System.out.println("-------------------------------------------------------------");
                         System.out.printf(
                             "%-8s | %-18s | %-12s | %-20s | %-6s%n",
@@ -735,6 +742,14 @@ public static void ReativarCliente() {
     System.out.print("\nDigite o código do cliente que deseja reativar: ");
     String codigo = ler.nextLine();
 
+    System.out.print("Você deseja reativar o cliente com código(S ou N): " + codigo);
+    String confirmacao = ler.nextLine();
+
+    if (!confirmacao.equalsIgnoreCase("S")) {
+        System.out.println("Reativação cancelada.");
+        return;
+    }
+
     for (int lin = 0; lin < totalClientes; lin++) {
         if (lista[lin][0].equals(codigo)) {
             if (lista[lin][7].equalsIgnoreCase("Inativo")) {
@@ -755,6 +770,14 @@ public static void InativarCliente() {
 
     System.out.print("\nDigite o código do cliente que deseja inativar: ");
     String codigo = ler.nextLine();
+
+    System.out.print("Você deseja inativar o cliente com código(S ou N): " + codigo);
+    String confirmacao = ler.nextLine();
+
+    if (!confirmacao.equalsIgnoreCase("S")) {
+        System.out.println("Inativação cancelada.");
+        return;
+    }
 
     for (int i = 0; i < totalClientes; i++) {
         if (lista[i][0].equals(codigo)) {
@@ -783,7 +806,4 @@ public static void ValidarCPFPorTamanho() {
         System.out.println("CPF inválido. O CPF deve ter 11 dígitos.");
     }
 }
-
-
-
 }
